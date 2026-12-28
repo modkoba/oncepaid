@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OncePaid: catch the second payment before it is sent</title>
+<meta name="description" content="Two aid agencies catch a second payment to the same family before it is sent, without showing each other their lists. Built on Stellar.">
+<meta name="theme-color" content="#0d0f14">
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/landing.css">
+<script src="/boot.js"></script>
+<script type="module" src="/landing.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="hero">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <header class="wrap nav">
+    <a class="brand" href="/"><img src="/logo.svg" alt="" width="34" height="24">OncePaid</a>
+    <nav aria-label="Page">
+      <a href="#how">How it works</a><a href="#proof">Proof</a>
+    </nav>
+    <a class="pill ghost" href="/demo">Try the demo</a>
+  </header>
+  <div class="wrap hero-copy">
+    <h1><span class="sr">Catch the second payment before it is sent</span><span aria-hidden="true">Catch the second payment<br><span class="turn">before <span class="word" data-wipe><span>it is sent</span></span></span></span></h1>
+    <p>Two aid agencies find families on both their lists, without showing each other those lists.</p>
+    <a class="pill solid" href="/demo">Try the demo</a>
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="tag t1" data-pair><b>A-102</b><i></i><b>B-202</b><span class="twice">Paid twice</span><span class="held">Second payment held</span></div>
+    <div class="tag t2" data-pair><b>A-104</b><i></i><b>B-204</b><span class="twice">Paid twice</span><span class="held">Second payment held</span></div>
+    <div class="tag t3" data-pair><b>A-106</b><i></i><b>B-206</b><span class="twice">Paid twice</span><span class="held">Second payment held</span></div>
+  </div>
+  <div class="wrap foot">
+    <p>Agency A’s list</p>
+    <button class="pause" type="button" hidden>Pause motion</button>
+    <p>Agency B’s list</p>
+  </div>
+</div>
+
+<main id="main">
+  <section class="fan" aria-label="The same family on two lists">
+    <div class="pin">
+      <h2>Two lists.<br>One family on both.</h2>
+      <div class="deck">
+        <div class="slip a" aria-hidden="true"><span>Agency A</span><b>A-101</b><code>0001112223</code><em>220 TUSD</em></div>
+        <div class="slip a" aria-hidden="true"><span>Agency A</span><b>A-103</b><code>0001112225</code><em>180 TUSD</em></div>
+        <div class="slip a hit"><span>Agency A</span><b>A-102</b><code>0001112224</code><em>220 TUSD</em></div>
+        <div class="slip a" aria-hidden="true"><span>Agency A</span><b>A-105</b><code>0001112227</code><em>220 TUSD</em></div>
+        <div class="slip b" aria-hidden="true"><span>Agency B</span><b>B-201</b><code>0002223331</code><em>200 TUSD</em></div>
+        <div class="slip b hit"><span>Agency B</span><b>B-202</b><code>000 111 2224</code><em>200 TUSD</em></div>
+        <div class="slip b" aria-hidden="true"><span>Agency B</span><b>B-203</b><code>0002223332</code><em>240 TUSD</em></div>
+        <div class="slip b" aria-hidden="true"><span>Agency B</span><b>B-207</b><code>0002223333</code><em>160 TUSD</em></div>
+      </div>
+      <p class="verdict">Same ID, typed two ways. Same family.</p>
+      <div class="ruler" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="wrap why">
+    <p>Agencies working in the same area can pay the same family twice while others get nothing. Checking usually means sharing lists of vulnerable people, and the legal agreements for that are slow.</p>
+  </section>
+
+  <section class="sand">
+    <div class="wrap facts">
+      <div><strong data-count="324" data-pre="$" data-post="M">$324M</strong><p>in unintended aid avoided since 2022 by agencies that check with each other, says the <a href="https://innovation.wfp.org/project/building-blocks">World Food Programme</a> about its own system, Building Blocks.</p></div>
+      <div><strong>5–15%</strong><p>is the range of estimates for duplicates. Public evidence is thin, as an <a href="https://interoperability.ifrc.org/wp-content/uploads/2024/10/Deduplication_briefing-note.pdf">aid sector briefing</a> and the <a href="https://arxiv.org/html/2604.08019v1">xDup paper</a> both show.</p></div>
+    </div>
+  </section>
+
+  <div class="wrap" id="how">
+    <section class="feature">
+      <div class="words">
+        <h2>Compare lists without sharing them</h2>
+        <p>Each ID is scrambled before it leaves the agency. It takes both agencies’ keys to turn it into a code, and only the same ID gives the same code. Neither can work one out alone.</p>
+        <p class="fine">This is real output from the code, shortened.</p>
+      </div>
+      <div class="scene indigo codes" data-scene>
+        <div class="lane"><span>Agency A</span><code>0001112224</code></div>
+        <div class="lane"><span>Agency B</span><code>000 111 2224</code></div>
+        <div class="lane sent"><span>B receives</span><code data-code>fa312db5c442…</code></div>
+        <div class="lane sent"><span>A receives</span><code data-code>22eaec8bb7c2…</code></div>
+        <div class="same"><span>Both get the same code</span><code data-code>52f9618ff568…</code></div>
+      </div>
+    </section>
+
+    <section class="feature flip">
+      <div class="words">
+        <h2>The check and the payment are one step</h2>
+        <p>A Stellar contract checks the code and moves the money in the same transaction. If both agencies pay at the same moment, one payment goes through and the other is held.</p>
+      </div>
+      <div class="scene charcoal race" data-scene>
+        <div class="run first"><span>Agency A</span><b>220 TUSD</b><em class="ok">Paid</em></div>
+        <div class="gate"></div>
+        <div class="run second"><span>Agency B</span><b>200 TUSD</b><em class="hold">Held</em></div>
+      </div>
+    </section>
+
+    <section class="feature">
+      <div class="words">
+        <h2>People decide, not software</h2>
+        <p>A match can be a mistake, or a family may really need more. So a second payment is held, never refused by itself. Both agencies must agree to pay it. If either says no, the money goes back.</p>
+      </div>
+      <div class="scene marigold desk" data-scene>
+        <div class="case">
+          <p>Second payment to B-202</p><strong>200 TUSD</strong>
+          <ul><li>Agency B allows it</li><li>Agency A allows it</li></ul>
+          <div class="result">Paid after review</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="wrap pair">
+    <article>
+      <div class="scene sandbox file" data-scene>
+        <div class="sheet"><b>payouts.csv</b><i></i><i class="dup"></i><i></i><i></i><u></u></div>
+        <div class="split"><span class="ok">Safe to pay: 3</span><span class="hold">For a person: 1</span></div>
+      </div>
+      <h3>Keep your payout tool</h3>
+      <p>Check a Stellar Disbursement Platform file first, then upload the cleaned one there. We have not yet tried it with a running copy.</p>
+    </article>
+    <article>
+      <div class="scene sandbox totals" data-scene>
+        <dl><div><dt>First payments</dt><dd data-count="9">9</dd></div><div><dt>Second payments caught</dt><dd data-count="3">3</dd></div><div><dt>Names or IDs shown</dt><dd>0</dd></div></dl>
+      </div>
+      <h3>Show donors the totals</h3>
+      <p>Anyone can read the totals from the public ledger. The scrambled codes change every round, so they cannot be followed over time.</p>
+    </article>
+  </section>
+
+  <section class="night proof" id="proof">
+    <div class="wrap">
+      <h2 data-lines><span data-wipe><span>Do not take</span></span><br><span data-wipe><span>our word for it</span></span></h2>
+      <p class="lead">We ran the whole story on Stellar’s test network. Open any of these transactions.</p>
+      <ol class="ledger">
+        <li><a href="https://stellar.expert/explorer/testnet/tx/debe9f3a5f075ec65a0630f497c64815027abb0397e5408e7aa2121e45e29969"><span>Agency A pays six families</span><code>debe9f3a</code></a></li>
+        <li><a href="https://stellar.expert/explorer/testnet/tx/d58930079d6fa55d87089304599c18285eb8cb68da1718de0b43162570229cfa"><span>Agency B pays three families, and three are held</span><code>d5893007</code></a></li>
+        <li><a href="https://stellar.expert/explorer/testnet/tx/7401808992007f55d0b3c22e68604ff1c0d1f694b674f6ae23cfdeb7a8481e21"><span>Both agencies allow a held payment</span><code>74018089</code></a></li>
+        <li><a href="https://stellar.expert/explorer/testnet/tx/ad56b1019b062b96f9f0d8af4d63563bf26c2565c6d3520fe0126baea4556959"><span>A second payment is refused</span><code>ad56b101</code></a></li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer class="night end">
+  <div class="wrap">
+    <h2 data-lines><span data-wipe><span>Watch it</span></span><br><span data-wipe><span>catch one</span></span></h2>
+    <p>Pay as Agency A, then as Agency B. No wallet needed.</p>
+    <a class="pill solid" href="/demo">Try the demo</a>
+    <div class="base">
+      <a class="brand" href="/"><img src="/logo.svg" alt="" width="34" height="24">OncePaid</a>
+      <p>Built on Stellar. Test money and made-up families only.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

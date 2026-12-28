@@ -1,0 +1,34 @@
+{
+  "name": "oncepaid",
+  "version": "0.1.0",
+  "description": "Stops two aid agencies paying the same family twice, without sharing their lists. Built on Stellar.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/demo.ts",
+    "setup": "node --disable-warning=ExperimentalWarning src/setup.ts",
+    "agency": "node --disable-warning=ExperimentalWarning src/two.ts",
+    "check-file": "node --disable-warning=ExperimentalWarning src/sdp.ts",
+    "build:vercel": "node --disable-warning=ExperimentalWarning scripts/build-vercel.ts",
+    "hosted-secret": "node --disable-warning=ExperimentalWarning scripts/hosted-secret.ts",
+    "typecheck": "tsc",
+    "test": "node --disable-warning=ExperimentalWarning --test \"test/*.test.ts\"",
+    "test:testnet": "node --disable-warning=ExperimentalWarning test/testnet.ts",
+    "test:contract": "cargo test --manifest-path contract/Cargo.toml",
+    "build:contract": "stellar contract build --manifest-path contract/Cargo.toml --out-dir contract"
+  },
+  "dependencies": {
+    "@noble/curves": "^2.5.2",
+    "@noble/hashes": "^2.5.1",
+    "@stellar/stellar-sdk": "^17.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  }
+}

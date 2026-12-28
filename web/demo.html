@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OncePaid demo</title>
+<link rel="icon" href="/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/demo.css">
+<script type="module" src="/demo.js"></script>
+</head>
+<body>
+<header class="top">
+  <div>
+    <a class="brand" href="/"><img src="/logo.svg" alt="" width="34" height="24">OncePaid</a>
+    <h1>Pay as both agencies</h1>
+    <p id="lead">Start with Agency A, then Agency B. Three families are on both lists.</p>
+  </div>
+  <div class="rounds">
+  <button type="button" class="plain" id="fresh">Start a new round</button>
+  <div class="round" role="group" aria-label="Payment round">
+    <button type="button" id="prev" aria-label="Previous round">‹</button>
+    <output id="round">Round 1</output>
+    <button type="button" id="next" aria-label="Next round">›</button>
+  </div>
+  <p id="partner"></p>
+  </div>
+</header>
+<main>
+  <div class="agencies" id="agencies"></div>
+  <section class="report" aria-labelledby="report-title">
+    <h2 id="report-title">Public report</h2>
+    <p>Anyone can read this from the Stellar ledger. It has totals and scrambled codes, no names or IDs.</p>
+    <dl id="report"></dl>
+    <p><a id="contract" target="_blank" rel="noreferrer">See the contract on Stellar testnet</a></p>
+  </section>
+</main>
+<footer>Demo with made-up families and test money.</footer>
+
+<template id="agency">
+  <section class="agency">
+    <header><h2></h2><p class="balance"></p></header>
+    <div class="file">
+      <div class="scroll"><table>
+        <thead><tr><th>Household</th><th>Government ID</th><th class="num">Amount</th><th>Status</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <div class="actions">
+        <button type="button" class="primary pay"></button>
+        <label class="pick">Use another file<input type="file" accept=".csv,text/csv"></label>
+      </div>
+      <p class="message" role="status"></p>
+      <div class="actions ask"></div>
+      <details class="shared" hidden><summary></summary><pre></pre></details>
+    </div>
+    <details class="money">
+      <summary>Add or take back money</summary>
+      <form class="actions">
+        <label>Amount <input name="amount" inputmode="decimal" autocomplete="off" required placeholder="500"></label>
+        <button class="plain" value="deposit">Add</button>
+        <button class="plain" value="withdraw">Take back</button>
+      </form>
+    </details>
+    <div class="desk"><h3>Needs a decision</h3><ul></ul></div>
+  </section>
+</template>
+</body>
+</html>
